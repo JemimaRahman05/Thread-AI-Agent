@@ -6,6 +6,8 @@ from app.api.v1.router import api_router
 from app.core.exceptions.handlers import register_exception_handlers
 from contextlib import asynccontextmanager
 from app.mcp.server import mcp_asgi_app, session_manager
+from fastapi.middleware.cors import CORSMiddleware
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -13,6 +15,15 @@ async def lifespan(_: FastAPI):
         yield
 
 app = FastAPI(title=get_settings().APP_NAME, lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 register_exception_handlers(app)
 app.include_router(api_router)
 app.add_route("/mcp", mcp_asgi_app)

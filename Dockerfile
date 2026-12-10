@@ -6,10 +6,10 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
 WORKDIR /app
 
-ENV UV_COMPILE_BYTECODE=1 \
+ENV UV_COMPILE_BYTECODE=0 \
 UV_LINK_MODE=copy
 
-# Copy ONLY the dependency manifests first (see Section C4 on caching)
+#COPY ONLY the dependency manifests first (see Section C4 on caching)
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies into /app/.venv, without installing our own code yet
@@ -30,6 +30,7 @@ PYTHONDONTWRITEBYTECODE=1
 COPY --chown=app:app app/ ./app/
 COPY --chown=app:app alembic/ ./alembic/
 COPY --chown=app:app alembic.ini ./
+COPY --chown=app:app scripts/ ./scripts/
 
 USER app
 EXPOSE 8000
