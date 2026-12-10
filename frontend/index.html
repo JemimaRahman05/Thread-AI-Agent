@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadAI — Traditional Textile Knowledge &amp; Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('studio')">
+        <span class="brand-mark">✦</span>
+        <div>
+          <div class="brand-name">ThreadAI</div>
+          <div class="brand-sub">Bangladeshi Textile Knowledge &amp; Design Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="studio">AI Design Studio</button>
+        <button class="nav-tab" data-tab="motifs">Motif Library</button>
+        <button class="nav-tab" data-tab="knowledge">Knowledge RAG</button>
+        <button class="nav-tab" data-tab="collections">My Collections <span id="colBadge" class="pill-count">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div id="authArea">
+          <button class="btn btn-primary btn-sm" id="openAuthBtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Heritage Hero Strip -->
+  <section class="hero-strip">
+    <div class="hero-inner">
+      <div>
+        <span class="heritage-tag">UNESCO &amp; GI Heritage · Bangladesh</span>
+        <h1>Preserving Traditional Motifs, Designing Modern Collections</h1>
+        <p>Verified craft archives for Jamdani, Nakshi Kantha, Dhakai Muslin, Shital Pati, Tangail Saree &amp; Rajshahi Silk — powered by Hybrid RAG, Tool Calling &amp; MCP.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <strong id="statMotifs">25</strong>
+          <span>Authentic Motifs</span>
+        </div>
+        <div class="stat-card">
+          <strong>7</strong>
+          <span>Heritage Crafts</span>
+        </div>
+        <div class="stat-card">
+          <strong>56+</strong>
+          <span>RAG Vector Chunks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap">
+
+    <!-- TAB 1: AI DESIGN STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- Quick Recommendation Form -->
+        <aside class="card brief-card">
+          <div class="card-head">
+            <h2>Design Brief Builder</h2>
+            <p>Select craft, product &amp; palette to get a grounded AI concept.</p>
+          </div>
+          <form id="briefForm" class="stack-form">
+            <label>
+              <span>Craft Type</span>
+              <select id="bCraft">
+                <option value="Jamdani">Dhakai Jamdani</option>
+                <option value="Nakshi Kantha">Nakshi Kantha</option>
+                <option value="Dhakai Muslin">Dhakai Muslin</option>
+                <option value="Shital Pati">Sylhet Shital Pati</option>
+                <option value="Tangail Saree">Tangail Saree (Tant)</option>
+                <option value="Rajshahi Silk">Rajshahi Silk</option>
+                <option value="Manipuri Tant">Manipuri Tant</option>
+              </select>
+            </label>
+            <label>
+              <span>Product</span>
+              <select id="bProduct">
+                <option value="Saree">Saree</option>
+                <option value="Cushion Cover">Cushion Cover</option>
+                <option value="Panjabi">Panjabi / Tunic</option>
+                <option value="Dupatta">Dupatta / Shawl</option>
+                <option value="Table Runner">Table Runner</option>
+                <option value="Wall Hanging">Wall Hanging</option>
+              </select>
+            </label>
+            <label>
+              <span>Occasion / Style</span>
+              <select id="bOccasion">
+                <option value="Wedding">Wedding / Bridal</option>
+                <option value="Eid">Eid Festive</option>
+                <option value="Pohela Boishakh">Pohela Boishakh</option>
+                <option value="Modern Traditional">Modern Traditional</option>
+                <option value="Home Decor">Modern Home Decor</option>
+              </select>
+            </label>
+            <label>
+              <span>Preferred Colors</span>
+              <input id="bColor" type="text" value="Red & Gold" placeholder="e.g. Green & Cream, Emerald & Ivory" />
+            </label>
+            <label>
+              <span>Response Language</span>
+              <select id="bLang">
+                <option value="English">English</option>
+                <option value="Bangla">বাংলা (Bangla)</option>
+                <option value="Banglish">Banglish</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">✦ Generate Design Concept</button>
+          </form>
+
+          <div class="quick-prompts">
+            <span class="micro-label">Quick Examples</span>
+            <button class="chip-btn" data-prompt="Design recommendation: Craft: Nakshi Kantha, Product: Cushion Cover, Style: Modern Traditional, Color: Green & Cream">Nakshi Kantha Cushion (Green &amp; Cream)</button>
+            <button class="chip-btn" data-prompt="Jamdani saree-র ঐতিহ্য এবং বিয়ের জন্য কোন motif সবচেয়ে ভালো হবে?">বাংলায় Jamdani বিয়ের ডিজাইন</button>
+            <button class="chip-btn" data-prompt="Tell me about Japanese Kimono silk weaving techniques.">Test RAG Guard (Off-topic / Not Found)</button>
+          </div>
+        </aside>
+
+        <!-- Multi-turn Chat Panel -->
+        <div class="card chat-card">
+          <div class="chat-header">
+            <div>
+              <h2>ThreadAI Design Assistant</h2>
+              <span class="status-dot">Live · Gemini + DB Tools + pgvector RAG</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="clearChatBtn">New Chat</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <div class="msg msg-assistant">
+              <div class="msg-bubble">
+                <strong>স্বাগতম ThreadAI Studio-তে!</strong><br />
+                Ask me anything about Bangladeshi traditional textiles, or use the <em>Design Brief Builder</em> on the left to generate an authentic, reference-backed design concept.
+              </div>
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-input-bar">
+            <input id="chatInput" type="text" placeholder="Ask in English, বাংলা, or Banglish... (e.g. Suggest motifs for a wedding Jamdani)" autocomplete="off" required />
+            <button type="submit" class="btn btn-primary" id="sendChatBtn">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MOTIF & PATTERN LIBRARY -->
+    <section id="tab-motifs" class="tab-panel">
+      <div class="toolbar">
+        <div class="filter-chips" id="craftChips">
+          <button class="chip active" data-craft="">All Crafts</button>
+          <button class="chip" data-craft="jamdani">Jamdani</button>
+          <button class="chip" data-craft="nakshi_kantha">Nakshi Kantha</button>
+          <button class="chip" data-craft="muslin">Muslin</button>
+          <button class="chip" data-craft="shital_pati">Shital Pati</button>
+          <button class="chip" data-craft="tangail_saree">Tangail Saree</button>
+          <button class="chip" data-craft="rajshahi_silk">Rajshahi Silk</button>
+        </div>
+
+        <div class="search-controls">
+          <input id="motifSearch" type="search" placeholder="Search motif, region, technique..." />
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="floral">Floral</option>
+            <option value="geometric">Geometric</option>
+            <option value="nature">Nature</option>
+            <option value="figurative">Figurative</option>
+          </select>
+          <button id="openAddMotifBtn" class="btn btn-primary btn-sm hidden">+ Add Motif (Admin)</button>
+        </div>
+      </div>
+
+      <div id="motifGrid" class="motif-grid"></div>
+      <div id="motifPagination" class="pagination"></div>
+    </section>
+
+    <!-- TAB 3: KNOWLEDGE RAG EXPLORER -->
+    <section id="tab-knowledge" class="tab-panel">
+      <div class="card rag-card">
+        <div class="rag-top">
+          <div>
+            <h2>Verified Textile Knowledge Base (Hybrid RAG)</h2>
+            <p>Search across chunked UNESCO, museum &amp; craft heritage documents stored in PostgreSQL <code>pgvector</code>.</p>
+          </div>
+          <button id="reingestBtn" class="btn btn-secondary btn-sm hidden">↻ Re-ingest Docs (Admin)</button>
+        </div>
+
+        <form id="ragForm" class="rag-search-bar">
+          <input id="ragQuery" type="text" placeholder="e.g. discontinuous supplementary weft Jamdani, murta cane, wedding color palette..." required />
+          <select id="ragMode">
+            <option value="hybrid">Hybrid (RRF)</option>
+            <option value="semantic">Semantic (pgvector)</option>
+            <option value="keyword">Keyword (Full-text)</option>
+          </select>
+          <select id="ragSource">
+            <option value="">All Sources</option>
+            <option value="craft_doc">Craft Docs (.md)</option>
+            <option value="motif">Motif Summaries</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Search RAG</button>
+        </form>
+
+        <div id="ragResults" class="rag-results">
+          <div class="empty-state">Enter a craft question above to inspect live vector &amp; hybrid retrieval chunks.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MY DESIGN COLLECTIONS -->
+    <section id="tab-collections" class="tab-panel">
+      <div class="card">
+        <div class="rag-top">
+          <div>
+            <h2>My Seasonal Design Collections</h2>
+            <p>Save favorite traditional motifs &amp; AI-generated design briefs to share with weavers and tailors.</p>
+          </div>
+          <form id="newCollectionForm" class="inline-form">
+            <input id="newColName" type="text" placeholder="e.g. Eid 2026 Jamdani" required />
+            <button type="submit" class="btn btn-primary btn-sm">+ Create Collection</button>
+          </form>
+        </div>
+        <div id="collectionsList" class="collections-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Motif Detail Modal -->
+  <div id="motifModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal('motifModal')"></div>
+    <div class="modal-box modal-lg">
+      <button class="modal-close" onclick="closeModal('motifModal')">✕</button>
+      <div id="motifModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal('authModal')"></div>
+    <div class="modal-box modal-sm">
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-mode="login">Sign In</button>
+        <button class="auth-tab" data-mode="register">Create Account</button>
+      </div>
+      <form id="authForm" class="stack-form">
+        <label>
+          <span>Email</span>
+          <input id="authEmail" type="email" placeholder="designer@boutique.com" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="authPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required />
+        </label>
+        <div id="authError" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Add Motif Modal -->
+  <div id="addMotifModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal('addMotifModal')"></div>
+    <div class="modal-box modal-md">
+      <button class="modal-close" onclick="closeModal('addMotifModal')">✕</button>
+      <h2>Add New Traditional Motif (Admin)</h2>
+      <form id="addMotifForm" class="stack-form">
+        <div class="two-col">
+          <label><span>Name</span><input name="name" required placeholder="e.g. Mayur Jamdani" /></label>
+          <label><span>Slug</span><input name="slug" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="e.g. mayur-jamdani" /></label>
+        </div>
+        <div class="two-col">
+          <label>
+            <span>Craft Type</span>
+            <select name="craft_type">
+              <option value="jamdani">Jamdani</option>
+              <option value="nakshi_kantha">Nakshi Kantha</option>
+              <option value="muslin">Muslin</option>
+              <option value="shital_pati">Shital Pati</option>
+              <option value="tangail_saree">Tangail Saree</option>
+              <option value="rajshahi_silk">Rajshahi Silk</option>
+            </select>
+          </label>
+          <label>
+            <span>Category</span>
+            <select name="category">
+              <option value="floral">Floral</option>
+              <option value="geometric">Geometric</option>
+              <option value="nature">Nature</option>
+              <option value="figurative">Figurative</option>
+            </select>
+          </label>
+        </div>
+        <div class="two-col">
+          <label><span>Origin Region</span><input name="origin_region" required placeholder="Sonargaon, Narayanganj" /></label>
+          <label><span>Technique</span><input name="technique" required placeholder="Supplementary weft weaving" /></label>
+        </div>
+        <div class="two-col">
+          <label><span>Recommended Colors (comma-separated)</span><input name="recommended_colors" placeholder="Crimson Red, Gold, Ivory" /></label>
+          <label><span>Occasions (comma-separated)</span><input name="occasions" placeholder="Wedding, Eid" /></label>
+        </div>
+        <label><span>Description</span><textarea name="description" rows="2"></textarea></label>
+        <div class="two-col">
+          <label><span>Source Reference</span><input name="source_reference" placeholder="UNESCO ICH / Wikimedia Commons" /></label>
+          <label><span>Image URL (optional)</span><input name="image_url" placeholder="https://..." /></label>
+        </div>
+        <div id="addMotifError" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Save Motif</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
