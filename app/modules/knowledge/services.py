@@ -2,6 +2,7 @@ import logging
 import uuid
 from collections.abc import Callable
 from pathlib import Path
+import httpx
 
 from app.core.exceptions.errors import NotFoundError
 from app.integrations.embeddings.client import EmbeddingClient
@@ -91,18 +92,23 @@ class KnowledgeService:
         if mode == SearchMode.KEYWORD:
             results = await self.repo.keyword_search(query, src, limit)
             log_top("keyword", results)
-        elif mode == SearchMode.SEMANTIC:
-            vector = await self.embedder.embed_query(query)
-            results = await self.repo.semantic_search(vector, src, limit)
-            log_top("semantic", results)
         else:
-            vector = await self.embedder.embed_query(query)
-            keyword = await self.repo.keyword_search(query, src, limit * 2)
-            log_top("keyword", keyword)
-            semantic = await self.repo.semantic_search(vector, src, limit * 2)
-            log_top("semantic", semantic)
-            results = fuse(keyword, semantic)[:limit]
-            log_top("fused (RRF)", results)
+            try:
+                vector = await self.embedder.embed_query(query)
+                if mode == SearchMode.SEMANTIC:
+                    results = await self.repo.semantic_search(vector, src, limit)
+                    log_top("semantic", results)
+                else:
+                    keyword = await self.repo.keyword_search(query, src, limit * 2)
+                    log_top("keyword", keyword)
+                    semantic = await self.repo.semantic_search(vector, src, limit * 2)
+                    log_top("semantic", semantic)
+                    results = fuse(keyword, semantic)[:limit]
+                    log_top("fused (RRF)", results)
+            except httpx.HTTPError:
+                logger.warning("Embedder unavailable, falling back to keyword search")
+                results = await self.repo.keyword_search(query, src, limit)
+                log_top("keyword-fallback", results)
 
         return [to_hit(chunk, score) for chunk, score in results]
 
