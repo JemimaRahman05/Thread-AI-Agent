@@ -6,6 +6,7 @@ from app.api.v1.router import api_router
 from app.core.exceptions.handlers import register_exception_handlers
 from contextlib import asynccontextmanager
 from app.mcp.server import mcp_asgi_app, session_manager
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -48,3 +49,5 @@ async def health_db(session: SessionDep) -> dict[str, str]:
         "version": version,
         "has_vector": "yes" if has_vector else "no",
     }
+
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")

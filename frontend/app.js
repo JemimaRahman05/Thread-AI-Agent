@@ -1,4 +1,6 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = ["5173", "3000"].includes(window.location.port)
+  ? "http://127.0.0.1:8000"
+  : window.location.origin;
 
 const state = {
   apiBase: API_BASE,
@@ -312,7 +314,7 @@ function appendMessage(role, content, toolCalls = []) {
           <button class="btn btn-primary btn-sm save-concept-btn">★ Save Concept to Collection</button>
         </div>
       </div>`;
-  } else if (role === "assistant" && content && !content.startsWith("Searching motifs") && !content.startsWith("Started a fresh")) {
+  } else if (role === "assistant" && content && !content.startsWith("Searching motifs") && !content.startsWith("Started a fresh") && !content.startsWith("Error:")) {
     saveHtml = `<div class="msg-actions"><button class="btn btn-ghost btn-sm save-concept-btn">★ Save to Collection</button></div>`;
   }
 
