@@ -12,7 +12,7 @@ ThreadAI is a B2B AI platform built for **Bangladesh's traditional textile and h
 |---|---|
 | **GitHub Repository** | https://github.com/JemimaRahman05/Thread-AI-Agent |
 | **Live Backend (Swagger UI)** | https://thread-ai-agent.onrender.com/docs |
-| **Demo Video (Google Drive)** | `PASTE_YOUR_GOOGLE_DRIVE_VIDEO_LINK_HERE` *(Set sharing to "Anyone with the link can view")* |
+| **Demo Video** | [Watch the demo](https://drive.google.com/file/d/1qVJXVJ0KTdxFhAbUStiS4QrsLg2WaWMy/view?usp=sharing) |
 
 ---
 
